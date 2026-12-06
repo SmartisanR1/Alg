@@ -56,11 +56,9 @@
                 <label class="input-label !mb-0 text-orange-300">私钥 (Private Key)</label>
                 <button class="ck-copy-btn" @click="copy(kemKeys.privateKey)"><CopyIcon class="w-3 h-3" /> 复制</button>
               </div>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="kemKeys.privateKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(kemKeys.privateKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="kemKeys.privateKey"></textarea>
+                <ByteBadge :model-value="kemKeys.privateKey" :bytes="base64ByteLen(kemKeys.privateKey)" />
               </div>
             </div>
             <div class="flex-1 min-h-0 flex flex-col mt-2">
@@ -68,11 +66,9 @@
                 <label class="input-label !mb-0 text-cyan-400">公钥 (Public Key)</label>
                 <button class="ck-copy-btn" @click="copy(kemKeys.publicKey)"><CopyIcon class="w-3 h-3" /> 复制</button>
               </div>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="kemKeys.publicKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(kemKeys.publicKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="kemKeys.publicKey"></textarea>
+                <ByteBadge :model-value="kemKeys.publicKey" :bytes="base64ByteLen(kemKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -176,20 +172,16 @@
           <div v-if="dsaKeys.publicKey" class="space-y-2 flex-1 min-h-0 flex flex-col">
             <div class="flex-1 min-h-0 flex flex-col">
               <label class="input-label text-orange-300 shrink-0">私钥 (Private Key)</label>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="dsaKeys.privateKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(dsaKeys.privateKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="dsaKeys.privateKey"></textarea>
+                <ByteBadge :model-value="dsaKeys.privateKey" :bytes="base64ByteLen(dsaKeys.privateKey)" />
               </div>
             </div>
             <div class="flex-1 min-h-0 flex flex-col mt-2">
               <label class="input-label text-cyan-400 shrink-0">公钥 (Public Key)</label>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="dsaKeys.publicKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(dsaKeys.publicKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="dsaKeys.publicKey"></textarea>
+                <ByteBadge :model-value="dsaKeys.publicKey" :bytes="base64ByteLen(dsaKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -271,9 +263,7 @@
                 <div class="result-area !min-h-[42px] !max-h-[60px] text-orange-300 text-[12px] font-mono leading-tight bg-orange-400/15 border-amber-400/20 pb-7">
                   {{ slhKeys.privateKey }}
                 </div>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(slhKeys.privateKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="slhKeys.privateKey" :bytes="base64ByteLen(slhKeys.privateKey)" />
               </div>
             </div>
             <div>
@@ -285,9 +275,7 @@
                 <div class="result-area !min-h-[42px] !max-h-[60px] text-cyan-300 text-[12px] font-mono leading-tight bg-cyan-500/5 border-cyan-500/10 pb-7">
                   {{ slhKeys.publicKey }}
                 </div>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(slhKeys.publicKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="slhKeys.publicKey" :bytes="base64ByteLen(slhKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -357,20 +345,16 @@
           <div v-if="aigisKeys.publicKey" class="space-y-2 flex-1 min-h-0 flex flex-col">
             <div class="flex-1 min-h-0 flex flex-col">
               <label class="input-label text-orange-300 shrink-0">私钥 (Private Key)</label>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="aigisKeys.privateKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(aigisKeys.privateKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="aigisKeys.privateKey"></textarea>
+                <ByteBadge :model-value="aigisKeys.privateKey" :bytes="base64ByteLen(aigisKeys.privateKey)" />
               </div>
             </div>
             <div class="flex-1 min-h-0 flex flex-col mt-2">
               <label class="input-label text-cyan-400 shrink-0">公钥 (Public Key)</label>
-              <div class="relative flex-1">
-                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full h-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="aigisKeys.publicKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(aigisKeys.publicKey) + ' bytes' }}
-                </span>
+              <div class="relative">
+                <textarea readonly class="result-area ck-key-hex !min-h-[96px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="aigisKeys.publicKey"></textarea>
+                <ByteBadge :model-value="aigisKeys.publicKey" :bytes="base64ByteLen(aigisKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -465,9 +449,7 @@
               </div>
               <div class="relative">
                 <textarea readonly class="result-area ck-key-hex !min-h-[72px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="falconKeys.privateKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(falconKeys.privateKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="falconKeys.privateKey" :bytes="base64ByteLen(falconKeys.privateKey)" />
               </div>
             </div>
             <div>
@@ -477,9 +459,7 @@
               </div>
               <div class="relative">
                 <textarea readonly class="result-area ck-key-hex !min-h-[72px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="falconKeys.publicKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(falconKeys.publicKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="falconKeys.publicKey" :bytes="base64ByteLen(falconKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -553,16 +533,12 @@
             <label class="input-label text-orange-300">私钥</label>
             <div class="relative">
               <textarea readonly class="result-area ck-key-hex !min-h-[72px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="hqcKeys.privateKey"></textarea>
-              <span class="bytes-badge-inside">
-                {{ base64ByteLen(hqcKeys.privateKey) + ' bytes' }}
-              </span>
+              <ByteBadge :model-value="hqcKeys.privateKey" :bytes="base64ByteLen(hqcKeys.privateKey)" />
             </div>
             <label class="input-label text-cyan-400">公钥</label>
             <div class="relative">
               <textarea readonly class="result-area ck-key-hex !min-h-[72px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="hqcKeys.publicKey"></textarea>
-              <span class="bytes-badge-inside">
-                {{ base64ByteLen(hqcKeys.publicKey) + ' bytes' }}
-              </span>
+              <ByteBadge :model-value="hqcKeys.publicKey" :bytes="base64ByteLen(hqcKeys.publicKey)" />
             </div>
           </div>
         </div>
@@ -635,9 +611,7 @@
               </div>
               <div class="relative">
                 <textarea readonly class="result-area ck-key-hex !min-h-[64px] text-orange-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="xwingKeys.privateKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(xwingKeys.privateKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="xwingKeys.privateKey" :bytes="base64ByteLen(xwingKeys.privateKey)" />
               </div>
             </div>
             <div>
@@ -647,9 +621,7 @@
               </div>
               <div class="relative">
                 <textarea readonly class="result-area ck-key-hex !min-h-[64px] text-cyan-300 text-[12px] font-mono w-full resize-none bg-transparent outline-none border-none overflow-y-auto pb-7" :value="xwingKeys.publicKey"></textarea>
-                <span class="bytes-badge-inside">
-                  {{ base64ByteLen(xwingKeys.publicKey) + ' bytes' }}
-                </span>
+                <ByteBadge :model-value="xwingKeys.publicKey" :bytes="base64ByteLen(xwingKeys.publicKey)" />
               </div>
             </div>
           </div>
@@ -1036,5 +1008,4 @@ function base64ByteLen(b64) {
   }
 }
 
-/* 字节角标样式统一使用全局 .bytes-badge-inside (见 styles/components.css) */
 </style>

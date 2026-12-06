@@ -471,8 +471,8 @@ func HashFile(req FileHashRequest) ToolResult {
 type FileEncryptRequest struct {
 	InputPath  string `json:"inputPath"`
 	OutputPath string `json:"outputPath"`
-	Key        string `json:"key"`       // hex 32 bytes for AES-256-GCM
-	Algorithm  string `json:"algorithm"` // AES-256-GCM SM4-GCM
+	Key        string `json:"key"`       // hex encoded key
+	Algorithm  string `json:"algorithm"` // AES-256-GCM, SM4-GCM, or empty for legacy AES-GCM
 }
 
 type FileDecryptRequest struct {

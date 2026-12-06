@@ -53,15 +53,14 @@
     </div>
 
     <!-- Byte Count Badge (Bottom Right) -->
-    <div v-if="model && showByteCount" class="ck-byte-badge">
-      {{ byteCount }} bytes
-    </div>
+    <ByteBadge v-if="model && showByteCount" :model-value="model" :is-hex="isHex" />
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
 import { CopyIcon, CheckIcon, XIcon } from '@lucide/vue'
+import ByteBadge from './ByteBadge.vue'
 import { copyToClipboard } from '../utils/clipboard'
 
 // Vue 3.5 defineModel：最新 v-model API
@@ -97,15 +96,6 @@ const displayValue = computed(() => {
   const clean = model.value.replace(/\s+/g, '').toUpperCase()
   if (!props.groupHex) return clean
   return clean.match(/.{1,4}/g)?.join(' ') || clean
-})
-
-const byteCount = computed(() => {
-  if (!model.value) return 0
-  if (isHex.value) {
-    const cleanHex = model.value.replace(/\s+/g, '')
-    return Math.ceil(cleanHex.length / 2)
-  }
-  return new TextEncoder().encode(model.value).length
 })
 
 function handleInput(e) {

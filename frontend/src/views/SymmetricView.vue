@@ -89,7 +89,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex)</label>
-              <Button variant="tool" size="sm" @click="genKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="aes.key" placeholder="输入hex格式密钥..." />
             <div v-if="aesKeyHint" :class="['mt-1 text-xs', hintClass(aesKeyHint)]">{{ aesKeyHint }}</div>
@@ -97,7 +97,7 @@
           <div v-if="!['ECB','GCM','CCM'].includes(aes.mode)">
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">IV (hex)</label>
-              <Button variant="tool" size="sm" @click="genIV">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genIV"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="aes.iv" placeholder="留空则自动生成..." />
             <div v-if="aesIVHint" :class="['mt-1 text-xs', hintClass(aesIVHint)]">{{ aesIVHint }}</div>
@@ -105,7 +105,7 @@
           <div v-if="['GCM','CCM'].includes(aes.mode)">
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">Nonce (hex)</label>
-              <Button variant="tool" size="sm" @click="genNonce">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genNonce"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="aes.nonce" placeholder="留空则自动生成..." />
             <div v-if="aesNonceHint" :class="['mt-1 text-xs', hintClass(aesNonceHint)]">{{ aesNonceHint }}</div>
@@ -197,14 +197,14 @@
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0 text-orange-300">密钥 (Key / 16-byte Hex)</label>
-              <Button variant="tool" size="sm" @click="genSM4Key">⚡ 随机生成</Button>
+              <Button variant="tool" size="sm" @click="genSM4Key"><ZapIcon class="w-3.5 h-3.5" /> 随机生成</Button>
             </div>
             <InputWithBytes v-model="sm4.key" placeholder="输入 32 位 Hex..." />
           </div>
           <div v-if="sm4.mode !== 'ECB' && sm4.mode !== 'GCM'">
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0 text-cyan-400">初始化向量 (IV / 16-byte Hex)</label>
-              <Button variant="tool" size="sm" @click="genSM4IV">⚡ 随机生成</Button>
+              <Button variant="tool" size="sm" @click="genSM4IV"><ZapIcon class="w-3.5 h-3.5" /> 随机生成</Button>
             </div>
             <InputWithBytes v-model="sm4.iv" placeholder="输入 32 位 Hex..." />
           </div>
@@ -212,7 +212,7 @@
             <div>
               <div class="flex justify-between mb-1">
                 <label class="input-label !mb-0 text-cyan-400">Nonce (12-byte Hex)</label>
-                <Button variant="tool" size="sm" @click="genSM4Nonce">⚡ 随机生成</Button>
+                <Button variant="tool" size="sm" @click="genSM4Nonce"><ZapIcon class="w-3.5 h-3.5" /> 随机生成</Button>
               </div>
               <InputWithBytes v-model="sm4.nonce" />
             </div>
@@ -264,14 +264,14 @@
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0 text-orange-300">密钥 (Key / Hex)</label>
-              <Button variant="tool" size="sm" @click="genZUCKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genZUCKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="zuc.key" :placeholder="zuc.type === 'ZUC-256' ? '64位 Hex' : '32位 Hex'" />
           </div>
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0 text-cyan-400">向量 (IV / Hex)</label>
-              <Button variant="tool" size="sm" @click="genZUCIV">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genZUCIV"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="zuc.iv" :placeholder="zuc.type === 'ZUC-256' ? '50位 Hex' : '32位 Hex'" />
           </div>
@@ -403,7 +403,7 @@
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex)</label>
-              <Button variant="tool" size="sm" @click="genDesKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genDesKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="des.key" placeholder="48位Hex (24字节)或16位Hex (8字节)" />
             <div v-if="desKeyHint" :class="['mt-1 text-xs', hintClass(desKeyHint)]"></div>
@@ -411,7 +411,7 @@
           <div v-if="des.mode !== 'ECB'">
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0">IV (hex)</label>
-              <Button variant="tool" size="sm" @click="genDesIV">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genDesIV"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="des.iv" placeholder="16位Hex (8字节)" />
             <div v-if="desIVHint" :class="['mt-1 text-xs', hintClass(desIVHint)]"></div>
@@ -465,7 +465,7 @@
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex, 32字节)</label>
-              <Button variant="tool" size="sm" @click="genChaChaKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genChaChaKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="chacha.key" placeholder="64位hex (32字节)..." />
             <div v-if="chachaKeyHint" :class="['mt-1 text-xs', hintClass(chachaKeyHint)]">{{ chachaKeyHint }}</div>
@@ -473,7 +473,7 @@
           <div>
             <div class="flex justify-between mb-1">
               <label class="input-label !mb-0">Nonce (hex)</label>
-              <Button variant="tool" size="sm" @click="genChachaNonce">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genChachaNonce"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="chacha.nonce" :placeholder="chacha.type.startsWith('X') ? '48位Hex (24字节)' : '24位Hex (12字节)'" />
             <div v-if="chachaNonceHint" :class="['mt-1 text-xs', hintClass(chachaNonceHint)]">{{ chachaNonceHint }}</div>
@@ -514,7 +514,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex)</label>
-              <Button variant="tool" size="sm" @click="genRC4Key">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genRC4Key"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="rc4.key" placeholder="1-256字节 Hex" />
             <div v-if="rc4KeyHint" :class="['mt-1 text-xs', hintClass(rc4KeyHint)]">{{ rc4KeyHint }}</div>
@@ -562,7 +562,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex)</label>
-              <Button variant="tool" size="sm" @click="genSIVKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genSIVKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="siv.key"
                    :placeholder="siv.mode === 'AES-SIV' ? '64/96/128位Hex (32/48/64字节)' : '32/64位Hex (16/32字节)'" />
@@ -650,7 +650,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="input-label !mb-0">密钥 (hex)</label>
-              <Button variant="tool" size="sm" @click="genFPEKey">⚡ 生成</Button>
+              <Button variant="tool" size="sm" @click="genFPEKey"><ZapIcon class="w-3.5 h-3.5" /> 生成</Button>
             </div>
             <InputWithBytes v-model="fpe.key" :placeholder="fpe.cipher === 'SM4' ? '32位Hex (16字节)' : '32/48/64位Hex (16/24/32字节)'" />
             <div v-if="fpeKeyHint" :class="['mt-1 text-xs', hintClass(fpeKeyHint)]">{{ fpeKeyHint }}</div>

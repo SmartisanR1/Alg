@@ -8,7 +8,7 @@
     </div>
     <div class="result-area" :class="{ 'result-success': success, 'result-error': error, 'has-badge': !!modelValue }">
       <span class="result-value">{{ modelValue || placeholder }}</span>
-      <span v-if="modelValue" class="ck-byte-badge">{{ byteCount }} bytes</span>
+      <ByteBadge v-if="modelValue" :model-value="modelValue" :is-hex="isHex" />
     </div>
     <div v-if="error" class="result-error-message">
       {{ error }}
@@ -19,6 +19,7 @@
 <script setup>
 import { computed } from 'vue'
 import { CopyIcon } from '@lucide/vue'
+import ByteBadge from './ByteBadge.vue'
 import { copyToClipboard } from '../utils/clipboard'
 
 const props = defineProps({
@@ -54,12 +55,6 @@ const isHex = computed(() => {
   return v.length > 0 && v.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(v)
 })
 
-const byteCount = computed(() => {
-  if (!props.modelValue) return 0
-  const v = String(props.modelValue).replace(/\s+/g, '')
-  if (isHex.value) return v.length / 2
-  return new TextEncoder().encode(props.modelValue).length
-})
 </script>
 
 <style scoped>

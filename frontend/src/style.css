@@ -27,7 +27,7 @@
   html, body {
     @apply h-screen overflow-hidden;
     background: #12121a !important;
-    font-size: 14px;
+    font-size: 15px;
     font-family: "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

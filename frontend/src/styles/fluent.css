@@ -390,3 +390,778 @@
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.30),
     0 8px 22px rgba(31, 38, 135, 0.10) !important;
 }
+
+/* ─────────── macOS Liquid Glass refinement ─────────── */
+.app-container.platform-mac.dark .app-shell {
+  background-image:
+    radial-gradient(900px 520px at 8% 0%, rgba(124, 106, 247, 0.28), transparent 68%),
+    radial-gradient(760px 440px at 92% 8%, rgba(45, 212, 191, 0.20), transparent 66%),
+    radial-gradient(900px 620px at 58% 100%, rgba(99, 102, 241, 0.19), transparent 70%);
+}
+
+.app-container.platform-mac.light .app-shell {
+  background-image:
+    radial-gradient(900px 520px at 8% 0%, rgba(124, 106, 247, 0.21), transparent 68%),
+    radial-gradient(760px 440px at 92% 8%, rgba(45, 212, 191, 0.14), transparent 66%),
+    radial-gradient(900px 620px at 58% 100%, rgba(99, 102, 241, 0.12), transparent 70%);
+}
+
+.app-container.platform-mac .titlebar-drag {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.app-container.platform-mac.dark .titlebar-drag {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.025)),
+    rgba(22, 22, 31, 0.46) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.app-container.platform-mac.light .titlebar-drag {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.32)),
+    rgba(248, 248, 252, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.app-container.platform-mac .top-navigation {
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.app-container.platform-mac.dark .top-navigation {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.025)),
+    rgba(20, 20, 30, 0.32) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.app-container.platform-mac.light .top-navigation {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.32)),
+    rgba(248, 248, 252, 0.34) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.app-container.platform-mac.dark .nav-item.active {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035)),
+    rgb(var(--accent-rgb) / 0.18);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.app-container.platform-mac.light .nav-item.active {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.26)),
+    rgb(var(--accent-rgb) / 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.32);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(65, 65, 110, 0.09);
+}
+
+.app-container.platform-mac .nav-item {
+  border-radius: 10px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.app-container.platform-mac .nav-item:active {
+  transform: scale(0.97);
+}
+
+.app-container.platform-mac.dark .page-stage {
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.app-container.platform-mac.dark .page-stage-dark {
+  background: rgba(22, 22, 31, 0.42) !important;
+}
+
+.app-container.platform-mac.light .page-stage {
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border-color: rgba(105, 105, 140, 0.22);
+}
+
+.app-container.platform-mac.light .page-stage-light {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.app-container.platform-mac .card,
+.app-container.platform-mac .ck-card {
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.app-container.platform-mac.dark .card {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.015) 58%),
+    rgba(30, 30, 46, 0.58);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.app-container.platform-mac.light .card {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.23) 58%),
+    rgba(248, 248, 252, 0.5);
+  border-color: rgba(105, 105, 140, 0.24);
+  box-shadow: 0 10px 24px rgba(45, 45, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+@layer base {
+  .app-container.platform-mac.dark .ck-card {
+    background-color: rgba(30, 30, 46, 0.58) !important;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.015) 58%) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .app-container.platform-mac.light .ck-card {
+    background-color: rgba(255, 255, 255, 0.58) !important;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.23) 58%) !important;
+    border-color: rgba(105, 105, 140, 0.24) !important;
+    box-shadow: 0 10px 24px rgba(45, 45, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+  }
+
+  .app-container.platform-mac .card-hoverable:hover,
+  .app-container.platform-mac .ck-card:hover {
+    transform: translateY(-1px);
+  }
+
+  .app-container.platform-mac.dark .card-hoverable:hover,
+  .app-container.platform-mac.dark .ck-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.36) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 10px 24px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  .app-container.platform-mac.light .card-hoverable:hover,
+  .app-container.platform-mac.light .ck-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.28) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 10px 24px rgba(45, 45, 80, 0.1) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-container.platform-mac .titlebar-drag,
+  .app-container.platform-mac .top-navigation,
+  .app-container.platform-mac .page-stage,
+  .app-container.platform-mac .card,
+  .app-container.platform-mac .ck-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app-container.platform-mac.dark .titlebar-drag,
+  .app-container.platform-mac.dark .top-navigation,
+  .app-container.platform-mac.dark .page-stage-dark,
+  .app-container.platform-mac.dark .card,
+  .app-container.platform-mac.dark .ck-card {
+    background-color: #16161f !important;
+  }
+
+  .app-container.platform-mac.light .titlebar-drag,
+  .app-container.platform-mac.light .top-navigation,
+  .app-container.platform-mac.light .page-stage-light,
+  .app-container.platform-mac.light .card,
+  .app-container.platform-mac.light .ck-card {
+    background-color: #f8f8fc !important;
+  }
+}
+
+@layer components {
+  .app-container {
+    font-size: 15px;
+  }
+
+  .app-container .btn-xs {
+    font-size: 13px !important;
+    padding: 5px 9px !important;
+  }
+
+  .app-container .btn-sm {
+    font-size: 14px !important;
+    padding: 7px 13px !important;
+  }
+
+  .app-container .btn-md {
+    font-size: 15px !important;
+    padding: 9px 17px !important;
+  }
+
+  .app-container .btn-lg {
+    font-size: 16px !important;
+    padding: 11px 21px !important;
+  }
+
+  .app-container.platform-mac .btn-tool.btn-sm {
+    font-size: 13px !important;
+    line-height: 1.15 !important;
+    padding: 3px 9px !important;
+  }
+
+  .app-container .ck-btn {
+    font-size: 15px !important;
+  }
+
+  .app-container .input,
+  .app-container .ck-input,
+  .app-container .ck-input-sm,
+  .app-container .ck-textarea,
+  .app-container .ck-textarea-sm,
+  .app-container .ck-select,
+  .app-container .dropdown-trigger,
+  .app-container .dropdown-option {
+    font-size: 15px !important;
+  }
+
+  .app-container .input,
+  .app-container .ck-input,
+  .app-container .ck-input-sm,
+  .app-container .ck-select,
+  .app-container .dropdown-trigger {
+    min-height: 44px !important;
+  }
+
+  .app-container .dropdown-trigger {
+    height: 44px !important;
+  }
+
+  .app-container .ck-textarea {
+    min-height: 68px;
+    line-height: 1.6;
+  }
+
+  .app-container .ck-textarea-sm {
+    min-height: 56px;
+    line-height: 1.6;
+  }
+
+  .app-container .input-badge-box.has-badge .input {
+    padding-bottom: 27px !important;
+  }
+
+  .app-container .input-container.has-byte-badge .input {
+    padding-bottom: 27px !important;
+  }
+
+  .app-container .input-label,
+  .app-container .card-subtitle,
+  .app-container .ck-section-title,
+  .app-container .ck-copy-btn,
+  .app-container .result-error-message,
+  .app-container .input-hint,
+  .app-container .packet-file-bar {
+    font-size: 14px !important;
+  }
+
+  .app-container .card-title {
+    font-size: 16px !important;
+    line-height: 1.4;
+  }
+
+  .app-container .ck-tab {
+    font-size: 15px !important;
+    padding: 8px 15px;
+  }
+
+  .app-container .ck-byte-badge {
+    font-size: 13px !important;
+  }
+
+  .app-container .ck-key-box,
+  .app-container .result-area,
+  .app-container .ck-result {
+    font-size: 15px !important;
+    line-height: 1.6;
+  }
+
+  .app-container .ck-key-hex {
+    font-size: 14px !important;
+  }
+
+  .app-container .ck-result-sm {
+    font-size: 14px !important;
+  }
+
+  .app-container .ck-result.auto-height {
+    max-height: none;
+  }
+
+  .app-container .result-area.has-badge {
+    padding-bottom: 34px !important;
+  }
+
+  .app-container .ck-right-panel {
+    font-size: 14px;
+  }
+
+  .app-container .ck-toast {
+    font-size: 14px;
+  }
+
+  .app-container .nav-item,
+  .app-container .nav-label {
+    font-size: 14px !important;
+  }
+
+  .app-container .drawer-title h3 {
+    font-size: 16px !important;
+  }
+
+  .app-container .drawer-content {
+    font-size: 14px !important;
+    line-height: 1.65;
+  }
+
+  .app-container .drawer-content h4 {
+    font-size: 15px !important;
+  }
+
+  .app-container .drawer-content .principle-tag {
+    font-size: 13px !important;
+  }
+
+  .app-container .drawer-content .principle-note,
+  .app-container .drawer-content .principle-warning {
+    font-size: 14px !important;
+  }
+
+  .app-container select.text-xs {
+    font-size: 13px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+}
+
+@layer utilities {
+  .app-container .text-xs {
+    font-size: 13px !important;
+  }
+
+  .app-container .text-sm {
+    font-size: 14px !important;
+  }
+
+  .app-container .text-base {
+    font-size: 15px !important;
+  }
+
+  .app-container .text-md {
+    font-size: 16px !important;
+  }
+
+  .app-container .text-lg {
+    font-size: 18px !important;
+  }
+
+  .app-container .text-xl {
+    font-size: 20px !important;
+  }
+
+  .app-container .text-2xl {
+    font-size: 24px !important;
+  }
+
+  .app-container [class*="text-[9px]"] {
+    font-size: 12px !important;
+  }
+
+  .app-container [class*="text-[10px]"] {
+    font-size: 13px !important;
+  }
+
+  .app-container [class*="text-[11px]"] {
+    font-size: 14px !important;
+  }
+
+  .app-container [class*="text-[12px]"] {
+    font-size: 15px !important;
+  }
+
+  .app-container [class*="text-[13px]"] {
+    font-size: 16px !important;
+  }
+
+  .app-container [class*="text-[14px]"] {
+    font-size: 17px !important;
+  }
+
+  .app-container [class*="text-[15px]"] {
+    font-size: 18px !important;
+  }
+
+  .app-container [class*="text-[16px]"] {
+    font-size: 19px !important;
+  }
+
+  .app-container [class*="text-[18px]"] {
+    font-size: 21px !important;
+  }
+}
+
+/* ─────────── macOS glass controls ─────────── */
+.app-container.platform-mac.dark {
+  --mac-glass-control: rgba(255, 255, 255, 0.055);
+  --mac-glass-control-border: rgba(255, 255, 255, 0.16);
+  --mac-glass-control-highlight: rgba(255, 255, 255, 0.2);
+}
+
+.app-container.platform-mac.light {
+  --mac-glass-control: rgba(245, 245, 251, 0.9);
+  --mac-glass-control-border: rgba(105, 105, 140, 0.28);
+  --mac-glass-control-highlight: rgba(255, 255, 255, 0.92);
+}
+
+.app-container.platform-mac.light :is(
+  .text-green-300, .text-green-400, .text-green-500, .text-emerald-300, .text-emerald-400, .text-emerald-500
+) {
+  color: #166534 !important;
+}
+
+.app-container.platform-mac.light :is(.text-red-300, .text-red-400, .text-red-500, .text-rose-300, .text-rose-400, .text-rose-500) {
+  color: #b91c1c !important;
+}
+
+.app-container.platform-mac.light :is(.text-orange-300, .text-orange-400, .text-orange-500) {
+  color: #9a3412 !important;
+}
+
+.app-container.platform-mac.light :is(.text-amber-300, .text-amber-400, .text-amber-500, .text-yellow-300, .text-yellow-400, .text-yellow-500) {
+  color: #854d0e !important;
+}
+
+.app-container.platform-mac.light :is(.text-cyan-300, .text-cyan-400, .text-cyan-500) {
+  color: #0e7490 !important;
+}
+
+.app-container.platform-mac.light :is(.text-sky-300, .text-sky-400, .text-sky-500) {
+  color: #0369a1 !important;
+}
+
+.app-container.platform-mac.light :is(.text-blue-300, .text-blue-400, .text-blue-500) {
+  color: #1d4ed8 !important;
+}
+
+.app-container.platform-mac.light :is(.text-indigo-300, .text-indigo-400, .text-indigo-500, .text-violet-300, .text-violet-400, .text-violet-500) {
+  color: #4338ca !important;
+}
+
+.app-container.platform-mac.light :is(.text-purple-300, .text-purple-400, .text-purple-500) {
+  color: #7e22ce !important;
+}
+
+.app-container.platform-mac.light :is(.text-pink-300, .text-pink-400, .text-pink-500) {
+  color: #be185d !important;
+}
+
+@layer base {
+  .app-container.platform-mac.dark :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select) {
+    background-color: rgba(15, 15, 23, 0.48) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .app-container.platform-mac.light :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select) {
+    background-color: rgba(248, 248, 252, 0.94) !important;
+    border-color: rgba(105, 105, 140, 0.3) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 3px 10px rgba(45, 45, 80, 0.06) !important;
+  }
+}
+
+.app-container.platform-mac :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select) {
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-container.platform-mac.dark :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select):focus {
+  border-color: rgb(var(--accent-rgb) / 0.72) !important;
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.app-container.platform-mac.light :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select):focus {
+  border-color: rgb(var(--accent-rgb) / 0.58) !important;
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14), inset 0 1px 0 #fff !important;
+}
+
+.app-container.platform-mac.dark :is(.btn-primary, .ck-btn-primary) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), color-mix(in srgb, var(--accent) 72%, #000) !important;
+}
+
+.app-container.platform-mac.light :is(.btn-primary, .ck-btn-primary) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), color-mix(in srgb, var(--accent) 72%, #000) !important;
+}
+
+.app-container.platform-mac.dark :is(.btn-success, .ck-btn-success) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #047857 !important;
+}
+
+.app-container.platform-mac.light :is(.btn-success, .ck-btn-success) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #047857 !important;
+}
+
+.app-container.platform-mac.dark .btn-warning {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #b45309 !important;
+}
+
+.app-container.platform-mac.light .btn-warning {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #b45309 !important;
+}
+
+.app-container.platform-mac.dark .btn-download {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #4338ca !important;
+}
+
+.app-container.platform-mac.light .btn-download {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #4338ca !important;
+}
+
+.app-container.platform-mac.dark :is(.ck-btn-danger, .btn-danger) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #b91c1c !important;
+}
+
+.app-container.platform-mac.light :is(.ck-btn-danger, .btn-danger) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent), #b91c1c !important;
+}
+
+.app-container.platform-mac :is(.btn-primary, .btn-success, .btn-warning, .btn-download, .btn-danger, .ck-btn-primary, .ck-btn-success, .ck-btn-danger) {
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 7px 18px rgb(var(--accent-rgb) / 0.16);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-container.platform-mac :is(.btn-primary, .btn-success, .btn-warning, .btn-download, .btn-danger, .ck-btn-primary, .ck-btn-success, .ck-btn-danger):hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 9px 22px rgb(var(--accent-rgb) / 0.22);
+}
+
+.app-container.platform-mac :is(.btn-primary, .btn-success, .btn-warning, .btn-download, .btn-danger, .ck-btn-primary, .ck-btn-success, .ck-btn-danger):active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.96);
+}
+
+.app-container.platform-mac.dark :is(.btn-secondary, .ck-btn-secondary) {
+  color: #dcd7ff !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.025)), rgb(var(--accent-rgb) / 0.1) !important;
+  border: 1px solid rgb(var(--accent-rgb) / 0.3) !important;
+}
+
+.app-container.platform-mac.light :is(.btn-secondary, .ck-btn-secondary) {
+  color: #5143ce !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.42)), rgb(var(--accent-rgb) / 0.08) !important;
+  border: 1px solid rgb(var(--accent-rgb) / 0.3) !important;
+}
+
+.app-container.platform-mac :is(.btn-secondary, .ck-btn-secondary, .btn-tool, .btn-icon, .ck-btn-muted, .ck-copy-btn, .ck-mini-trigger, .ck-chip-btn, .titlebar-icon-btn) {
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.app-container.platform-mac.dark :is(.btn-tool, .btn-icon, .ck-btn-muted, .ck-copy-btn, .ck-mini-trigger, .ck-chip-btn, .titlebar-icon-btn) {
+  color: #e4e4f0;
+  background: linear-gradient(180deg, var(--mac-glass-control-highlight), rgba(255, 255, 255, 0.025)), var(--mac-glass-control) !important;
+  border: 1px solid var(--mac-glass-control-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.app-container.platform-mac.light :is(.btn-tool, .btn-icon, .ck-btn-muted, .ck-copy-btn, .ck-mini-trigger, .ck-chip-btn, .titlebar-icon-btn) {
+  color: #343449;
+  background: linear-gradient(180deg, var(--mac-glass-control-highlight), rgba(255, 255, 255, 0.22)), var(--mac-glass-control) !important;
+  border: 1px solid var(--mac-glass-control-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 2px 8px rgba(45, 45, 80, 0.06);
+}
+
+.app-container.platform-mac .color-picker-reveal {
+  border: 1px solid var(--mac-glass-control-border);
+  background: linear-gradient(180deg, var(--mac-glass-control-highlight), transparent), var(--mac-glass-control);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.app-container.platform-mac .color-option {
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.app-container.platform-mac :is(.btn-tool, .btn-icon, .ck-btn-muted, .ck-copy-btn, .ck-mini-trigger, .ck-chip-btn, .titlebar-icon-btn):hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgb(var(--accent-rgb) / 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.app-container.platform-mac .btn-tool {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 5px;
+}
+
+.app-container.platform-mac .btn-tool.btn-sm {
+  height: 28px;
+  min-height: 28px;
+}
+
+.app-container.platform-mac.dark .btn-tool {
+  color: #ded9ff !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.035)), rgb(var(--accent-rgb) / 0.12) !important;
+  border-color: rgb(var(--accent-rgb) / 0.34) !important;
+}
+
+.app-container.platform-mac.light .btn-tool {
+  color: #4338ca !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.36)), rgb(var(--accent-rgb) / 0.08) !important;
+  border-color: rgb(var(--accent-rgb) / 0.28) !important;
+}
+
+.app-container.platform-mac .ck-tab {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--mac-glass-control);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.app-container.platform-mac.dark .ck-tab.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent), rgb(var(--accent-rgb) / 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 5px 14px rgb(var(--accent-rgb) / 0.2);
+}
+
+.app-container.platform-mac.light .ck-tab.active {
+  color: #4338ca !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.42)), rgb(var(--accent-rgb) / 0.16) !important;
+  border-color: rgb(var(--accent-rgb) / 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgb(var(--accent-rgb) / 0.12);
+}
+
+.app-container.platform-mac.dark .result-area,
+.app-container.platform-mac.dark .ck-key-box {
+  background-color: rgba(18, 18, 28, 0.68);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.app-container.platform-mac.light .result-area,
+.app-container.platform-mac.light .ck-key-box {
+  background-color: rgba(248, 248, 252, 0.94);
+  border-color: rgba(105, 105, 140, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(45, 45, 80, 0.06);
+}
+
+.app-container.platform-mac.light .result-area {
+  color: #166534;
+}
+
+.app-container.platform-mac.light .result-area.result-error {
+  color: #b91c1c;
+}
+
+.app-container.platform-mac :is(.result-area, .ck-key-box) {
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+
+:root:has(.app-container.platform-mac.dark) :is(.dropdown-menu, .drawer-container.drawer-dark) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025)), rgba(18, 18, 28, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.17) !important;
+  color: #e4e4f0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.24);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+:root:has(.app-container.platform-mac.light) :is(.dropdown-menu, .drawer-container.drawer-light) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72)), rgba(248, 248, 252, 0.96) !important;
+  border-color: rgba(105, 105, 140, 0.3) !important;
+  color: #1a1a2e;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgba(45, 45, 80, 0.12);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+:root:has(.app-container.platform-mac.dark) .dropdown-option:hover {
+  background: rgb(var(--accent-rgb) / 0.2);
+}
+
+:root:has(.app-container.platform-mac.dark) .dropdown-option {
+  color: #e4e4f0;
+}
+
+:root:has(.app-container.platform-mac.light) .dropdown-option:hover {
+  background: rgb(var(--accent-rgb) / 0.12);
+}
+
+:root:has(.app-container.platform-mac.light) .dropdown-option {
+  color: #1a1a2e;
+}
+
+.app-container.platform-mac.dark :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select)::placeholder {
+  color: #a6a6bc;
+  opacity: 1;
+}
+
+.app-container.platform-mac.light :is(.input, .ck-input, .ck-input-sm, .ck-textarea, .ck-textarea-sm, .ck-select, .dropdown-trigger, input, textarea, select)::placeholder {
+  color: #6b6b8a;
+  opacity: 1;
+}
+
+.app-container.platform-mac :is(button, input, textarea, select):focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb) / 0.64);
+  outline-offset: 2px;
+}
+
+.app-container.platform-mac.light button:disabled {
+  color: #5d5d72 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(232, 232, 242, 0.94)) !important;
+  border-color: rgba(105, 105, 140, 0.28) !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.app-container.platform-mac.dark button:disabled {
+  color: #c4c4d2 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)), rgba(30, 30, 42, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-container.platform-mac :is(button, input, textarea, select) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root:has(.app-container.platform-mac) :is(.dropdown-menu, .drawer-container) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

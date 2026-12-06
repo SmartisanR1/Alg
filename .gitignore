@@ -1,0 +1,16 @@
+# Go build artifacts
+*.exe
+*.test
+*.out
+
+# Wails build output
+/build/
+
+# Frontend dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+
+# Local environment and editor files
+.DS_Store
+.idea/
+.vscode/

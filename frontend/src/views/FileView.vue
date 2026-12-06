@@ -1,5 +1,5 @@
 <template>
-  <PageLayout title="文件加解密" subtitle="AES-256-GCM 文件加密 · SHA256/SM3 文件哈希 · 拖拽支持"
+  <PageLayout title="文件加解密" subtitle="AES-256-GCM / SM4-GCM 文件加密 · SHA256/SM3 文件哈希 · 拖拽支持"
               icon-bg="bg-indigo-500/20">
     <template #icon>
       <FileIcon class="w-4 h-4 text-indigo-400" />
@@ -80,8 +80,13 @@
       <div class="space-y-3">
         <Card title="文件加解密" class="space-y-3">
           <p class="text-sm" :class="isDark ? 'text-dark-muted' : 'text-light-muted'">
-            使用 AES-256-GCM 进行认证加密，随机生成 Nonce，提供完整性保护
+            {{ fileEnc.algorithm }} 认证加密，随机生成 Nonce，提供完整性保护。解密时请使用相同算法。
           </p>
+
+          <div>
+            <label class="input-label">加密算法</label>
+            <Dropdown v-model="fileEnc.algorithm" :options="fileEncryptAlgorithms" />
+          </div>
 
           <!-- Input file -->
           <div>
@@ -96,7 +101,7 @@
 
           <!-- Output file -->
           <div>
-            <label class="input-label">输出文件 (留空则输出到同目录)</label>
+            <label class="input-label">输出文件 (留空则在同目录生成新文件)</label>
             <div class="flex gap-2 items-center">
               <Button variant="tool" @click="selectEncryptOutput">
                 <FolderOpenIcon class="w-3.5 h-3.5" /> 选择路径
@@ -108,15 +113,13 @@
           <!-- Key -->
           <div>
             <div class="flex justify-between mb-1">
-              <label class="input-label !mb-0">加密密钥 (hex, 32字节=256位)</label>
-              <Button variant="tool" size="sm" @click="genEncKey">⚡ 生成</Button>
+              <label class="input-label !mb-0">加密密钥 (hex, {{ fileEncKeyBytes }}字节)</label>
+              <Button variant="tool" size="sm" @click="genEncKey">
+                <ZapIcon class="w-3.5 h-3.5" /> 生成
+              </Button>
             </div>
-            <Input v-model="fileEnc.key" class="font-mono text-xs" placeholder="64位hex..." />
-            <div v-if="fileEnc.key" class="flex gap-3 mt-1">
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-md border text-orange-300 border-orange-400/40 bg-orange-400/15">
-                {{ (fileEnc.key.replace(/\s+/g, '').length / 2) + ' bytes' }}
-              </span>
-            </div>
+            <Input v-model="fileEnc.key" show-bytes class="font-mono text-xs"
+                   :placeholder="`${fileEncKeyBytes * 2}位hex...`" />
           </div>
 
           <div class="flex gap-2">
@@ -141,9 +144,10 @@
         <Card title="加密格式说明">
           <div class="text-sm space-y-1" :class="isDark ? 'text-dark-muted' : 'text-light-muted'">
             <p class="text-[13px]">📦 输出格式: [12字节Nonce][密文+16字节GCM Tag]</p>
-            <p class="text-[13px]">🔒 算法: AES-256-GCM (AEAD认证加密)</p>
+            <p class="text-[13px]">🔒 算法: AES-256-GCM 或 SM4-GCM (AEAD认证加密)</p>
             <p class="text-[13px]">✅ 提供: 机密性 + 完整性 + 认证</p>
-            <p class="text-[13px]">🔑 密钥: 随机生成 256位密钥</p>
+            <p class="text-[13px]">🔑 AES-256 密钥: 32字节；SM4 密钥: 16字节</p>
+            <p class="text-[13px]">📁 默认输出: 加密添加 .enc；解密移除 .enc，否则添加 .decrypted</p>
           </div>
         </Card>
       </div>
@@ -154,13 +158,14 @@
 <script setup>
 import { ref, reactive, computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { FileIcon, FolderOpenIcon, HashIcon, LockIcon, UnlockIcon, CopyIcon, ShieldCheckIcon, InfoIcon, XIcon } from '@lucide/vue'
+import { FileIcon, FolderOpenIcon, HashIcon, LockIcon, UnlockIcon, CopyIcon, ShieldCheckIcon, InfoIcon, XIcon, ZapIcon } from '@lucide/vue'
 import Card from '../components/Card.vue'
 import Input from '../components/Input.vue'
 import Button from '../components/Button.vue'
 import ResultArea from '../components/ResultArea.vue'
 import PageLayout from '../components/PageLayout.vue'
 import AlgorithmDrawer from '../components/AlgorithmDrawer.vue'
+import Dropdown from '../components/Dropdown.vue'
 import { HashFile, EncryptFile, DecryptFile, SelectFile } from '../../wailsjs/go/main/App'
 import { useAppStore } from '../stores/app'
 import { copyToClipboard } from '../utils/clipboard'
@@ -179,7 +184,7 @@ const showPrinciple = ref(false)
 const principles = {
   'file': {
     title: '文件加解密原理',
-    content: '文件哈希: 对整个文件计算固定长度的摘要值，用于完整性校验和唯一标识。\n常见算法:\n• MD5: 128位摘要，已不安全，仅用于校验。\n• SHA-1: 160位摘要，逐步淘汰。\n• SHA-256/SHA-512: 安全的哈希标准。\n• SM3: 国密哈希算法标准。\n• BLAKE3: 高性能现代哈希算法。\n文件加密: 使用AES-256-GCM对文件进行认证加密。\n安全特性:\n• 机密性: AES-256加密保护文件内容。\n• 完整性: GCM模式提供认证标签，检测篡改。\n• 随机Nonce: 每次加密使用唯一Nonce，防止重放攻击。\n应用场景: 文件传输保护、敏感数据存储、合规性加密。'
+    content: '文件哈希: 对整个文件计算固定长度的摘要值，用于完整性校验和唯一标识。\n常见算法:\n• MD5: 128位摘要，已不安全，仅用于校验。\n• SHA-1: 160位摘要，逐步淘汰。\n• SHA-256/SHA-512: 安全的哈希标准。\n• SM3: 国密哈希算法标准。\n• BLAKE3: 高性能现代哈希算法。\n文件加密: 支持AES-256-GCM和SM4-GCM认证加密。\n安全特性:\n• 机密性: AES-256或SM4加密保护文件内容。\n• 完整性: GCM模式提供认证标签，检测篡改。\n• 随机Nonce: 每次加密使用唯一Nonce，防止重放攻击。\n应用场景: 文件传输保护、敏感数据存储、合规性加密。'
   }
 }
 const currentPrinciple = computed(() => principles['file'] || { title: '', content: '' })
@@ -251,7 +256,12 @@ async function selectEncryptOutput() {
   if (path) fileEnc.outputPath = path
 }
 
+const fileEncryptAlgorithms = [
+  { value: 'AES-256-GCM', label: 'AES-256-GCM' },
+  { value: 'SM4-GCM', label: 'SM4-GCM' }
+]
 const fileEnc = reactive({ inputPath: '', outputPath: '', key: '', algorithm: 'AES-256-GCM' })
+const fileEncKeyBytes = computed(() => fileEnc.algorithm === 'SM4-GCM' ? 16 : 32)
 const fileEncResult = reactive({ data: '', error: '', success: null })
 
 async function encryptFile() {
@@ -259,6 +269,7 @@ async function encryptFile() {
   try {
     const r = await EncryptFile({
       key: fileEnc.key,
+      algorithm: fileEnc.algorithm,
       inputPath: fileEnc.inputPath,
       outputPath: fileEnc.outputPath
     })
@@ -271,6 +282,7 @@ async function decryptFile() {
   try {
     const r = await DecryptFile({
       key: fileEnc.key,
+      algorithm: fileEnc.algorithm,
       inputPath: fileEnc.inputPath,
       outputPath: fileEnc.outputPath
     })
@@ -279,7 +291,7 @@ async function decryptFile() {
 }
 
 function genEncKey() {
-  const b = new Uint8Array(32); crypto.getRandomValues(b)
+  const b = new Uint8Array(fileEncKeyBytes.value); crypto.getRandomValues(b)
   fileEnc.key = Array.from(b).map(x => x.toString(16).padStart(2,'0')).join('').toUpperCase()
 }
 

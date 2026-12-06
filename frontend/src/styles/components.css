@@ -12,13 +12,13 @@
 /* ── 字体系统 ─────────────────────────────── */
 :root {
   /* 字体大小层次 */
-  --font-xs: 11px;      /* 最小：标签、辅助信息 */
-  --font-sm: 12px;      /* 小：次级标签、工具提示 */
-  --font-base: 13px;    /* 基础：正文、输入框 */
-  --font-md: 14px;      /* 中等：按钮、导航 */
-  --font-lg: 15px;      /* 大：卡片标题 */
-  --font-xl: 17px;      /* 特大：页面标题 */
-  --font-2xl: 22px;     /* 超大：重要数据 */
+  --font-xs: 12px;      /* 最小：标签、辅助信息 */
+  --font-sm: 13px;      /* 小：次级标签、工具提示 */
+  --font-base: 15px;    /* 基础：正文、输入框 */
+  --font-md: 16px;      /* 中等：按钮、导航 */
+  --font-lg: 18px;      /* 大：卡片标题 */
+  --font-xl: 20px;      /* 特大：页面标题 */
+  --font-2xl: 24px;     /* 超大：重要数据 */
   
   /* 行高 */
   --leading-tight: 1.3;
@@ -412,18 +412,17 @@ select.text-xs::after {
   font-size: var(--font-sm);
   font-weight: 600;
   color: var(--text);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   display: block;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
 
-/* 标签行（标签 + “生成/复制/上传”按钮同行）与下方输入框的间距统一加大到 8px。
-   这类行原来用 Tailwind mb-1(4px)/mb-1.5(6px)，导致“汉字和显示框”贴得太近。
-   未分层规则优先于 Tailwind @layer utilities，故可稳定覆盖。 */
+/* Align action buttons with their label and leave room for the input focus ring. */
 .flex.justify-between.mb-1:has(.input-label),
 .flex.justify-between.mb-1\.5:has(.input-label) {
-  margin-bottom: 8px;
+  align-items: flex-end;
+  margin-bottom: 6px;
 }
 
 /* ── 结果区域 ─────────────────────────────── */
@@ -837,12 +836,10 @@ select.text-xs::after {
    - 毛玻璃背景融入输入框表面，深浅主题各自适配 (类 macOS 毛玻璃)
    - 前置小圆点作结构提示，圆角胶囊造型
    ═══════════════════════════════════════════════════════════ */
-.ck-byte-badge,
-.bytes-badge,
-.bytes-badge-inside {
+.ck-byte-badge {
   position: absolute;
-  right: 8px;
-  bottom: 6px;
+  right: 4px;
+  bottom: 4px;
   z-index: 10;
   display: inline-flex;
   align-items: center;
@@ -862,9 +859,7 @@ select.text-xs::after {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-.ck-byte-badge::before,
-.bytes-badge::before,
-.bytes-badge-inside::before {
+.ck-byte-badge::before {
   content: '';
   width: 5px;
   height: 5px;
@@ -875,18 +870,14 @@ select.text-xs::after {
 }
 
 /* 深色主题 */
-.dark .ck-byte-badge,
-.dark .bytes-badge,
-.dark .bytes-badge-inside {
+.dark .ck-byte-badge {
   background: rgba(30, 30, 46, 0.72);
   border-color: rgba(96, 96, 128, 0.45);
   color: #b8b8d0;
 }
 
 /* 浅色主题 */
-.light .ck-byte-badge,
-.light .bytes-badge,
-.light .bytes-badge-inside {
+.light .ck-byte-badge {
   background: rgba(255, 255, 255, 0.82);
   border-color: rgba(190, 190, 212, 0.7);
   color: #7a7a9a;
